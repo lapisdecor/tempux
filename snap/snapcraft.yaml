@@ -1,0 +1,41 @@
+name: tempux
+title: Tempux
+base: core26
+version: '1.0'
+license: MIT
+contact: lapisdecor@gmail.com
+summary: Previsão do Tempo para Portugal
+description: |
+  Aplicação de Previsão do Tempo para Portugal usando a API do IPMA
+  (Instituto Português do Mar e da Atmosfera). Mostra previsões diárias
+  para todos os distritos e cidades disponíveis de Portugal, incluindo Madeira e Açores.
+
+grade: stable
+confinement: strict
+icon: snap/local/icon.svg
+
+apps:
+  tempux:
+    command: bin/tempux
+    plugs:
+      - network
+      - network-bind
+    desktop: share/applications/tempux.desktop
+
+parts:
+  tempux:
+    plugin: nil
+    source: .
+    override-build: |
+      mkdir -p $CRAFT_PART_INSTALL/bin
+      cp $CRAFT_PART_SRC/tempux.py $CRAFT_PART_INSTALL/bin/tempux
+      chmod +x $CRAFT_PART_INSTALL/bin/tempux
+    stage-packages:
+      - python3
+
+  desktop-integration:
+    plugin: dump
+    source: snap/local
+    organize:
+      icon.svg: share/icons/hicolor/scalable/apps/tempux.svg
+      tempux.desktop: share/applications/tempux.desktop

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Tempux
+Comment=Previsão do Tempo para Portugal
+Exec=tempux
+Icon=${SNAP}/share/icons/hicolor/scalable/apps/tempux.svg
+Type=Application
+Categories=Utility;Weather;
+Keywords=weather;tempux;ipma;previsão;portugal;
+Terminal=true
